@@ -34,10 +34,16 @@ export default function Home({
         form.reset(defaultValues);
     }
 
+    const handleKeyDown = (e: any) => {
+        if (e.keyCode === 13) {
+            form.handleSubmit(handleTaskStart)();
+        }
+    }
+
     return (
         <div className="py-auto">
             {quizStart ? (
-                <QuizForm setQuizStart={setQuizStart} />
+                <QuizForm dialogOpen={dialogOpen} setQuizStart={setQuizStart} />
             ): (
                 <QuizDashboard setDialogOpen={setDialogOpen}/>
             )}
@@ -53,7 +59,7 @@ export default function Home({
                             </AlertDialogDescription>
                             <div className="grid gap-4">
                                 <div className="grid gap-3">
-                                    <Input type="text" className="w-[100%]" autoComplete="off" placeholder="Enter Your Name Here..." name="name" />
+                                    <Input type="text" className="w-[100%]" autoComplete="off" placeholder="Enter Your Name Here..." name="name" onKeyDown={handleKeyDown} />
                                 </div>
                             </div>
                             <AlertDialogFooter className="gap-3">

@@ -7,11 +7,13 @@ import type { QuestionData } from "../lib/types";
 import { Check, X } from "lucide-react";
 
 export default function QuizForm({
-    setQuizStart
+    setQuizStart,
+    dialogOpen
 }: {
-    setQuizStart: Function
+    setQuizStart: Function,
+    dialogOpen: boolean
 }) {
-    const { isPending, error, data } = useQuery({
+    const { isPending, error, data, refetch } = useQuery({
         queryKey: ['questions'],
         queryFn: () => fetch('https://the-trivia-api.com/v2/questions').then((res) => res.json())
     });
@@ -57,6 +59,12 @@ export default function QuizForm({
             }
         }
     }, [isPending])
+
+    useEffect(() => {
+        if (!dialogOpen && data) {
+            refetch();
+        }
+    }, [dialogOpen]);
 
     return (
         <div className="flex flex-col gap-3 justify-center items-center">
